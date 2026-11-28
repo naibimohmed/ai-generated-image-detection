@@ -73,4 +73,101 @@ Architecture:
 | Parameter | Value |
 |---|---|
 | Framework | TensorFlow / Keras |
-| Input size
+| Input size | 32 × 32 × 3 |
+| Batch size | 512 |
+| Optimizer | Adam |
+| Loss function | Binary Crossentropy |
+| Epochs | 150 |
+| Checkpoint | ModelCheckpoint |
+| Selection metric | Validation Loss |
+
+The best model is saved using `ModelCheckpoint` with `save_best_only=True` and `monitor='val_loss'`.
+
+## Results
+
+The trained model was evaluated on the separate test dataset.
+
+| Metric | Result |
+|---|---:|
+| Test Accuracy | **95.0%** |
+| Test Loss | **0.1327** |
+
+The evaluation result shows that the CNN achieved 95% accuracy in distinguishing between real and AI-generated images on the test set.
+
+## Training Visualization
+
+The project also includes training and validation curves to monitor model performance.
+
+- Training Accuracy
+- Validation Accuracy
+- Training Loss
+- Validation Loss
+
+These curves help observe the model's learning behavior during training.
+
+## Project Structure
+
+```text
+AI-Generated-Image-Detection/
+│
+├── AI_Generated_Image_Detection_CIFAKE.ipynb
+│
+├── results/
+│   └── figures/
+│
+├── models/
+│   └── convnet_from_scratch.keras
+│
+├── .gitignore
+└── README.md
+```
+
+## Technologies
+
+- Python
+- TensorFlow
+- Keras
+- Kaggle API
+- NumPy
+- Matplotlib
+- Pillow
+- Google Colab
+- CNN
+- Deep Learning
+
+## Installation and Usage
+
+The project is designed to run in Google Colab.
+
+1. Clone or download this repository.
+2. Open the notebook in Google Colab.
+3. Add your Kaggle credentials to Colab Secrets:
+   - `KAGGLE_USERNAME`
+   - `KAGGLE_KEY`
+4. Enable access to the notebook secrets.
+5. Run the notebook cells sequentially.
+6. Download and prepare the dataset.
+7. Train the CNN model.
+8. Evaluate the model on the test dataset.
+
+The dataset and trained model weights are not included in this repository.
+
+## Future Improvements
+
+- Add a confusion matrix.
+- Calculate precision, recall, and F1-score.
+- Compare the CNN with pretrained architectures such as ResNet50 and EfficientNet.
+- Experiment with different image sizes and architectures.
+- Build an interface for uploading images and predicting whether they are REAL or FAKE.
+
+## Author
+
+**Mohamed Naibi**
+
+- GitHub: [@naibimohmed](https://github.com/naibimohmed)
+- LinkedIn: [Mohamed Naibi](https://www.linkedin.com/in/mohamed-naibi-979664352/)
+- Email: [naibi5555@gmail.com](mailto:naibi5555@gmail.com)
+
+---
+
+*This project was developed as a practical learning exercise in Computer Vision and Deep Learning.*
