@@ -1,0 +1,27 @@
+# Dataset and downloaded files
+data/
+cifake/
+*.zip
+
+# Model checkpoints
+models/
+*.keras
+*.h5
+*.weights.h5
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
