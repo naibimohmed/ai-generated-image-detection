@@ -105,22 +105,7 @@ The project also includes training and validation curves to monitor model perfor
 
 These curves help observe the model's learning behavior during training.
 
-## Project Structure
 
-```text
-AI-Generated-Image-Detection/
-│
-├── AI_Generated_Image_Detection_CIFAKE.ipynb
-│
-├── results/
-│   └── figures/
-│
-├── models/
-│   └── convnet_from_scratch.keras
-│
-├── .gitignore
-└── README.md
-```
 
 ## Technologies
 
