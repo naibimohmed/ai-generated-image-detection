@@ -1,32 +1,33 @@
 # AI-Generated Image Detection (CIFAKE)
 
-A computer vision project that uses a Convolutional Neural Network (CNN) to classify images as **REAL** or **FAKE**.
+A Deep Learning project that uses a Convolutional Neural Network (CNN) to classify images as **REAL** or **FAKE**.
 
-The model is trained from scratch using TensorFlow/Keras on the CIFAKE dataset, which contains real images and AI-generated synthetic images.
+The project is based on the CIFAKE dataset, which contains real images and AI-generated synthetic images. The model is built and trained from scratch using TensorFlow/Keras.
 
 ## Project Overview
 
-The goal of this project is to explore image classification with a basic CNN architecture and evaluate its ability to distinguish real images from AI-generated images.
+AI-generated image detection is an important task in computer vision. With the increasing quality of synthetic images, distinguishing between real and AI-generated content has become more challenging.
 
-The workflow includes:
-- Downloading the CIFAKE dataset with KaggleHub.
-- Preparing training, validation, and test folders.
-- Resizing images to 32 × 32 pixels.
-- Building a CNN with TensorFlow/Keras.
-- Training the model and saving the best checkpoint.
-- Evaluating the model on a separate test set.
-- Predicting the class of a custom image.
+In this project, I developed a CNN model to perform binary image classification:
+
+- **REAL:** Images from real-world datasets.
+- **FAKE:** AI-generated synthetic images.
+
+The project covers dataset preparation, image preprocessing, CNN architecture design, model training, and evaluation.
 
 ## Dataset
 
 **CIFAKE: Real and AI-Generated Synthetic Images**
 
 - Source: [Kaggle – CIFAKE Dataset](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images)
-- Classes: `REAL` and `FAKE`
-- Image input size: 32 × 32 RGB
-- Dataset download: KaggleHub
+- Classes: REAL and FAKE
+- Image size: 32 × 32 pixels
+- Color channels: RGB
+- Total images used: 120,000
 
-### Dataset Split Used in This Experiment
+### Dataset Split
+
+The original training dataset was divided by moving 10,000 images from each class into a validation set.
 
 | Subset | REAL | FAKE | Total |
 |---|---:|---:|---:|
@@ -35,117 +36,41 @@ The workflow includes:
 | Testing | 10,000 | 10,000 | 20,000 |
 | **Total** | **60,000** | **60,000** | **120,000** |
 
-The validation set is created by moving 10,000 images per class from the original training folders. The test set remains separate.
+## Data Preparation
 
-## Model Architecture
+The dataset was downloaded directly from Kaggle using the Kaggle API.
 
-The project uses a CNN built from scratch.
+The workflow includes:
+
+1. Configure Kaggle API credentials in Google Colab Secrets.
+2. Install the Kaggle package.
+3. Download the CIFAKE dataset.
+4. Extract the dataset into `/content/cifake`.
+5. Create the validation folders.
+6. Move 10,000 images per class from the training set into validation.
+7. Load images and resize them to 32 × 32 pixels.
+
+## CNN Architecture
+
+The model was built from scratch using TensorFlow/Keras.
 
 Architecture:
+
 1. Input layer (32 × 32 × 3)
-2. Rescaling layer
-3. Convolutional layer (32 filters, 3 × 3, ReLU)
-4. Max pooling
-5. Convolutional layer (32 filters, 3 × 3, ReLU)
-6. Max pooling
+2. Rescaling layer (1/255)
+3. Conv2D (32 filters, 3 × 3, ReLU)
+4. MaxPooling2D (2 × 2)
+5. Conv2D (32 filters, 3 × 3, ReLU)
+6. MaxPooling2D (2 × 2)
 7. Flatten
 8. Dropout (0.5)
-9. Dense layer (64 units, ReLU)
+9. Dense layer (64 neurons, ReLU)
 10. Dropout (0.5)
-11. Output layer (1 unit, sigmoid)
+11. Output layer (1 neuron, Sigmoid)
 
-The model contains **84,001 trainable parameters**.
+### Training Configuration
 
-## Results
-
-The test result recorded in the original notebook is:
-
-| Metric | Result |
-|---|---:|
-| Test Accuracy | **95.0%** |
-| Test Loss | 0.1327 |
-
-The reported test accuracy is from the saved best checkpoint evaluated on the test dataset.
-
-## Project Structure
-
-```text
-AI-Generated-Image-Detection/
-│
-├── notebooks/
-│   └── AI_Generated_Image_Detection_CIFAKE.ipynb
-│
-├── models/
-│   └── (trained model is not included)
-│
-├── results/
-│   └── (optional figures and evaluation outputs)
-│
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-## Technologies
-
-- Python
-- TensorFlow / Keras
-- KaggleHub
-- NumPy
-- Matplotlib
-- Pillow
-- Google Colab
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/USERNAME/AI-Generated-Image-Detection.git
-cd AI-Generated-Image-Detection
-```
-
-Install the dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Usage
-
-The recommended way to run the notebook is **Google Colab**:
-
-1. Open `notebooks/AI_Generated_Image_Detection_CIFAKE.ipynb` in Google Colab.
-2. Select a GPU runtime if available.
-3. Run the notebook cells from top to bottom.
-4. KaggleHub downloads the public CIFAKE dataset.
-5. The notebook prepares the dataset, trains the CNN, and evaluates the best saved checkpoint.
-6. Use the final prediction cell to test a custom image.
-
-No Kaggle API key is required for downloading this public dataset through KaggleHub.
-
-## Notes
-
-- The dataset and trained model weights are not included in this repository.
-- The notebook saves the best model checkpoint to `models/convnet_from_scratch.keras`.
-- Training time can vary depending on the hardware and runtime.
-- The reported 95.0% accuracy is the result recorded in the supplied experiment; it is not a guarantee that every new training run will produce exactly the same result.
-
-## Future Improvements
-
-- Add precision, recall, F1-score, and a confusion matrix.
-- Compare the custom CNN with transfer learning models such as ResNet50 and EfficientNet.
-- Experiment with different image sizes and data augmentation.
-- Build a small interface for uploading images and viewing predictions.
-
-## Author
-
-**Mohamed Naibi**
-
-- GitHub: [@naibimohmed](https://github.com/naibimohmed)
-- LinkedIn: [Mohamed Naibi](https://www.linkedin.com/in/mohamed-naibi-979664352/)
-- Email: [naibi5555@gmail.com](mailto:naibi5555@gmail.com)
-
----
-
-*This project was developed as a practical learning exercise in Computer Vision and Deep Learning.*
+| Parameter | Value |
+|---|---|
+| Framework | TensorFlow / Keras |
+| Input size
